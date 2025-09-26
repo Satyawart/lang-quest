@@ -51,33 +51,44 @@ export default function CorrectorPage() {
   const canSubmit = input.trim().length > 0 && !loading;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-4xl px-4 py-10">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold">Grammar & Spelling Corrector</h1>
-        <p className="opacity-70 text-sm mt-1">Paste a paragraph. We will fix spelling, grammar, and structure while preserving meaning. Output shows only the corrected paragraph.</p>
+        <h1 className="font-[var(--font-orbitron)] text-3xl sm:text-4xl tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-[#6ee7ff] via-[#ff52e5] to-[#7c3aed]">Grammar & Spelling Corrector</h1>
+        <p className="opacity-80 text-sm mt-2">Paste a paragraph. We will fix spelling, grammar, and structure while preserving meaning. Output shows only the corrected paragraph.</p>
+        <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-[10px] text-[color:var(--color-neon-green)] bg-[rgba(34,211,238,.08)]">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--color-success)] shadow-[0_0_10px_rgba(34,197,94,.8)]" />
+          LT endpoint
+        </div>
       </div>
 
       <GlowCard className="p-4">
-        <label htmlFor="corrector-input" className="text-xs opacity-70">Input paragraph</label>
+        <div className="flex items-center gap-2">
+          <label htmlFor="corrector-input" className="text-xs opacity-70">Input paragraph</label>
+          <div className="ml-auto hidden sm:flex items-center gap-2">
+            {["General", "Email", "Essay"].map((t) => (
+              <button key={t} className="text-[10px] px-2 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10" onClick={() => setInput("")}>{t}</button>
+            ))}
+          </div>
+        </div>
         <textarea
           id="corrector-input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Paste your paragraph here..."
           spellCheck={true}
-          className="mt-2 w-full min-h-[160px] bg-transparent outline-none border border-white/10 rounded-xl px-3 py-2 placeholder:opacity-40"
+          className="mt-2 w-full min-h-[160px] bg-transparent outline-none border border-white/10 rounded-xl px-3 py-2 placeholder:opacity-40 focus:border-[color:var(--color-neon)] focus:shadow-[0_0_0_1px_rgba(110,231,255,.4),0_0_22px_rgba(110,231,255,.25)] transition"
         />
         <div className="mt-3 flex items-center gap-2">
           <button
             onClick={doCorrect}
             disabled={!canSubmit}
-            className="rounded-xl px-4 py-2 bg-[#2DBA46] text-black font-semibold shadow hover:brightness-95 disabled:opacity-50"
+            className="btn-neon px-5 py-2 disabled:opacity-50"
           >
             {loading ? "Correcting..." : "Correct"}
           </button>
           <button
             onClick={() => { setInput(""); setOutput(""); setError(null); }}
-            className="rounded-xl px-3 py-2 bg-white/5 border border-white/10"
+            className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10"
           >
             Clear
           </button>
@@ -93,13 +104,13 @@ export default function CorrectorPage() {
           {output && (
             <div className="ml-auto flex items-center gap-2">
               <button
-                className="text-xs px-2 py-1 rounded-lg bg-white/5 border border-white/10"
+                className="text-xs px-2 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10"
                 onClick={() => navigator.clipboard.writeText(output)}
               >
                 Copy
               </button>
               <button
-                className="text-xs px-2 py-1 rounded-lg bg-white/5 border border-white/10"
+                className="text-xs px-2 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10"
                 onClick={() => {
                   const blob = new Blob([output], { type: "text/plain;charset=utf-8" });
                   const url = URL.createObjectURL(blob);

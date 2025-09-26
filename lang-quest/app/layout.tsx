@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter, UnifrakturMaguntia } from "next/font/google";
+import { Geist, Geist_Mono, Inter, UnifrakturMaguntia, Orbitron, Exo_2 } from "next/font/google";
 import "./globals.css";
 import HUD from "@/components/HUD";
 import { SocketProvider } from "@/providers/SocketProvider";
 import GlobalBanner from "@/components/GlobalBanner";
+import NeonNavbar from "@/components/NeonNavbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,6 +18,8 @@ const geistMono = Geist_Mono({
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const unifra = UnifrakturMaguntia({ subsets: ["latin"], weight: "400", variable: "--font-unifra" });
+const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron" });
+const exo2 = Exo_2({ subsets: ["latin"], variable: "--font-exo2" });
 
 export const metadata: Metadata = {
   title: {
@@ -40,12 +43,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${unifra.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${unifra.variable} ${orbitron.variable} ${exo2.variable} antialiased`}>
         <SocketProvider>
           <div className="min-h-dvh flex flex-col bg-arcane">
             <HUD />
             <GlobalBanner />
-            <div className="flex-1">{children}</div>
+
+            {/* Global Fixed Navbar */}
+            <NeonNavbar />
+
+            {/* Main content with top padding to clear fixed navbar */}
+            <div className="flex-1 pt-16">{children}</div>
+
+            {/* Global Footer */}
+            <footer className="py-6 text-center text-sm opacity-70 border-t border-white/10">
+              {new Date().getFullYear()} LangQuest · Crafted with neon & syntax
+            </footer>
           </div>
         </SocketProvider>
       </body>
